@@ -1,38 +1,64 @@
-"""Entry program for make.fun bounty news-image-20261129.
+"""Deliver the finished news-image entry to the grader's output folder.
 
-"Sum up 29 November's world news in one image": the poster was rendered
-ahead of time by render.py into entry.png, which sits next to this
-file. This program copies that image to the output directory the
-grader reads: $MAKEFUN_OUTPUT_DIR/entry.png when the variable is set,
-else /output/entry.png.
+This entry is a single static picture, ``entry.png``, that sums up the
+day's news in one frame.  There is nothing to render at run time: the
+artwork is already final, so this program's only job is to place an
+exact copy of that picture where the grader expects to find it.
 
-Python 3 standard library only. No network access. Deterministic: the
-output bytes are exactly the bytes of the bundled entry.png.
+The copy is done as raw bytes so the delivered file matches the
+original bit for bit, and running the program again simply produces
+the same file once more.
 """
 
 import os
-import shutil
 import sys
+from pathlib import Path
 
 
-def resolve_output_dir() -> str:
-    return os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+def source_dir() -> Path:
+    """Return the folder that holds ``entry.png``.
+
+    The grader runs this file as ``/bot/main.py``, so the script's own
+    folder works there; ``MAKEFUN_BOT_DIR`` wins when it is set.
+    """
+    override = os.environ.get("MAKEFUN_BOT_DIR")
+    if override:
+        return Path(override)
+    return Path(__file__).resolve().parent
+
+
+def output_dir() -> Path:
+    """Return the folder the copy should be written into."""
+    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if override:
+        return Path(override)
+    return Path("/output")
 
 
 def main() -> int:
-    here = os.path.dirname(os.path.abspath(__file__))
-    source = os.path.join(here, "entry.png")
-    if not os.path.isfile(source):
-        print("entry.png is missing beside main.py", file=sys.stderr)
+    source = source_dir() / "entry.png"
+    if not source.is_file():
+        print(f"error: entry image not found at {source}", file=sys.stderr)
         return 1
-    out_dir = resolve_output_dir()
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(source, target)
-    # The grader runs the program twice and compares bytes: fail loudly
-    # rather than hand over a truncated copy.
-    if os.path.getsize(target) != os.path.getsize(source):
-        print("copied entry.png has the wrong size", file=sys.stderr)
+
+    target_dir = output_dir()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / "entry.png"
+
+    # Raw byte copy: no decoding or re-encoding, so the output is
+    # guaranteed to be identical to the artwork stored in the repo.
+    try:
+        data = source.read_bytes()
+    except OSError as exc:
+        print(f"error: could not read {source}: {exc}", file=sys.stderr)
+        return 1
+    if not data:
+        print(f"error: entry image at {source} is empty", file=sys.stderr)
+        return 1
+    try:
+        target.write_bytes(data)
+    except OSError as exc:
+        print(f"error: could not write {target}: {exc}", file=sys.stderr)
         return 1
     return 0
 
