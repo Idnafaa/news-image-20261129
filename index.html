@@ -2,150 +2,398 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The World in One Day — 29 November 2026</title>
+<title>The World in One Day — Sunday 29 November 2026</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { width:1024px; height:1024px; }
+  html,body { width:1024px; height:1024px; overflow:hidden; }
   body {
-    background:#f6f1e5; color:#1b1712;
     font-family: Georgia, 'Times New Roman', serif;
-    padding: 14px 26px 10px 26px; overflow:hidden;
+    background:#f6f1e3; color:#1b1712;
+    padding:9px 18px 2px 18px;
   }
-  .kicker { display:flex; justify-content:space-between; font-family: Arial, Helvetica, sans-serif;
-    font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:#6d6252; }
-  .kicker b { color:#b3231b; }
-  h1.masthead { text-align:center; font-size:42px; font-weight:900; letter-spacing:.5px;
-    line-height:1.04; margin:4px 0 2px 0; }
-  .masthead .thin { font-weight:400; font-style:italic; }
-  .dateline { border-top:3px solid #1b1712; border-bottom:1px solid #1b1712; margin-top:6px;
-    padding:4px 2px 5px 2px; display:flex; justify-content:space-between;
-    font-family: Arial, Helvetica, sans-serif; font-size:12.5px; }
-  .dateline .date { font-weight:700; letter-spacing:.4px; }
-  .dateline .red { color:#b3231b; font-weight:700; }
-
-  /* HERO */
-  .hero { display:flex; gap:16px; margin-top:10px; border-bottom:2px solid #1b1712; padding-bottom:9px; }
-  .hero-main { flex:1; }
-  .hero-tag { font-family:Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:2px;
-    color:#fff; background:#b3231b; display:inline-block; padding:2px 7px; }
-  .hero h2 { font-size:28px; line-height:1.08; font-weight:900; margin:5px 0 4px 0; }
-  .hero p { font-size:12.6px; line-height:1.28; color:#2c261d; }
-  .hero-side { width:196px; border-left:1px solid #a99e86; padding-left:13px; }
-  .hero-side .stat { margin-bottom:5px; }
-  .hero-side .num { font-size:21px; font-weight:900; line-height:1; }
-  .hero-side .lab { font-family:Arial,sans-serif; font-size:10.5px; color:#5c5344; line-height:1.25; }
-
-  /* FEATURES */
-  .features { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin-top:9px;
-    border-bottom:2px solid #1b1712; padding-bottom:9px; }
-  .feat { padding:0 11px; border-left:1px solid #c9bda1; }
-  .feat:first-child { padding-left:0; border-left:none; }
-  .feat:nth-child(4) { padding-left:0; border-left:none; }
-  .feat { margin-bottom:6px; }
-  .feat .tag { font-family:Arial,sans-serif; font-size:10px; font-weight:700; letter-spacing:1.6px; color:#b3231b; }
-  .feat h3 { font-size:15.5px; line-height:1.14; font-weight:900; margin:2px 0 3px 0; }
-  .feat p { font-size:11.2px; line-height:1.26; color:#33291b; font-family: Arial, Helvetica, sans-serif; }
-
-  /* BRIEFS */
-  .briefs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin-top:8px; }
-  .col { padding:0 11px; border-left:1px solid #c9bda1; }
-  .col:first-child { padding-left:0; border-left:none; }
-  .col:last-child { padding-right:0; }
-  .sec { font-family:Arial,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:1.8px;
-    background:#1b1712; color:#f6f1e5; padding:2.5px 7px; margin:6px 0 4px 0; }
-  .sec:first-child { margin-top:0; }
-  .brief { font-family: Arial, Helvetica, sans-serif; font-size:10.9px; line-height:1.26;
-    margin-bottom:4.2px; color:#241d13; }
-  .brief b { font-family: Georgia, serif; font-size:12.3px; }
-  .brief .src { color:#7a6f5b; font-size:10px; }
-
-  .footer { border-top:3px solid #1b1712; margin-top:8px; padding-top:5px;
-    display:flex; justify-content:space-between; font-family:Arial,sans-serif; font-size:10.5px; color:#5c5344; }
-  .footer b { color:#1b1712; }
+  .meta {
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:10.5px;
+    letter-spacing:.14em; text-transform:uppercase; color:#4c4436;
+    border-bottom:1px solid #1b1712; padding-bottom:5px;
+  }
+  .meta b { color:#1d4e89; }
+  .masthead { text-align:center; padding:5px 0 1px 0; }
+  .masthead h1 {
+    font-size:39px; letter-spacing:.045em; font-weight:900; line-height:1;
+    font-variant:small-caps;
+  }
+  .masthead h1 .in { color:#1d4e89; }
+  .dateline {
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:2.5px solid #1b1712; border-bottom:1px solid #1b1712;
+    padding:3px 2px; margin-top:6px;
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:12px;
+    letter-spacing:.18em; text-transform:uppercase;
+  }
+  .dateline .day { font-weight:700; }
+  .dateline .date { color:#1d4e89; font-weight:700; }
+  .bandA { display:flex; gap:14px; margin-top:6px; }
+  .mapbox { width:618px; }
+  .maphead, .boxhead {
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:10px; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase; color:#1d4e89; margin-bottom:3px;
+  }
+  #map { width:618px; height:86px; display:block; }
+  .mapcap { font-size:9.5px; font-style:italic; color:#5a5142; margin-top:2px; }
+  .sidebox { flex:1; border:1.5px solid #1b1712; padding:6px 10px 5px 10px; background:#fbf7ec; }
+  .cal { border-collapse:collapse; margin:2px auto 4px auto; font-family:'Helvetica Neue', Arial, sans-serif; }
+  .cal th { font-size:8px; color:#8a7f68; font-weight:700; padding:0.5px 4px; }
+  .cal td { font-size:8.8px; text-align:center; padding:0.1px 4px; color:#3c362a; }
+  .cal td.today { background:#1d4e89; color:#fff; font-weight:800; border-radius:50%; }
+  .calnote { text-align:center; font-size:9.5px; line-height:1.3; }
+  .calnote b { color:#1d4e89; }
+  .timeline {
+    margin-top:5px; border-top:1px solid #1b1712; border-bottom:1px solid #1b1712;
+    padding:3px 2px; display:flex; align-items:baseline; gap:10px;
+    font-size:10.3px; white-space:nowrap; overflow:hidden;
+  }
+  .timeline .tlabel {
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:9.5px; font-weight:700;
+    letter-spacing:.14em; color:#1d4e89; text-transform:uppercase;
+  }
+  .timeline b { font-family:'Helvetica Neue', Arial, sans-serif; font-size:10px; color:#1d4e89; }
+  .timeline span { color:#3c362a; }
+  .leads { display:flex; gap:12px; margin-top:4px; }
+  .lead { flex:1; border-top:3px solid #1b1712; padding-top:5px; }
+  .lead svg { width:100%; height:40px; display:block; margin-bottom:3px; }
+  .kicker {
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:9.5px; font-weight:700;
+    letter-spacing:.15em; text-transform:uppercase; color:#1d4e89;
+  }
+  .lead h2 { font-size:17px; line-height:1.1; font-weight:800; margin:2px 0 3px 0; }
+  .lead p { font-size:10.2px; line-height:1.24; color:#2c2618; }
+  .src { font-family:'Helvetica Neue', Arial, sans-serif; font-size:8.8px; letter-spacing:.08em;
+         text-transform:uppercase; color:#8a7f68; margin-top:3px; }
+  .cf { color:#1d4e89; }
+  .features { display:flex; gap:12px; margin-top:5px; border-top:1px solid #1b1712; padding-top:4px; }
+  .feat { flex:1; }
+  .feat h3 { font-size:13px; line-height:1.14; font-weight:800; margin:2px 0 2px 0; }
+  .feat p { font-size:9.6px; line-height:1.24; color:#2c2618; }
+  .briefs { display:flex; gap:13px; margin-top:4px; border-top:2.5px solid #1b1712; padding-top:4px; }
+  .col { flex:1; }
+  .desk {
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:10px; font-weight:800;
+    letter-spacing:.15em; text-transform:uppercase; border-bottom:1px solid #1b1712;
+    padding-bottom:2px; margin:5px 0 4px 0;
+  }
+  .desk:first-child { margin-top:0; }
+  .brief { margin-bottom:2.5px; }
+  .brief h4 { font-size:9.5px; line-height:1.08; font-weight:800; display:inline; }
+  .brief p { font-size:8.3px; line-height:1.1; color:#37311f; display:inline; }
+  .brief .src { display:inline; margin:0; font-size:7.8px; }
+  .bigbrief h4 { font-size:11.2px; }
+  .bigbrief p { font-size:9.2px; line-height:1.18; }
+  .rail {
+    margin-top:4px; background:#1b1712; color:#f6f1e3; padding:3px 10px;
+    font-family:'Helvetica Neue', Arial, sans-serif; font-size:10.6px;
+    display:flex; justify-content:space-between; align-items:center; white-space:nowrap; overflow:hidden;
+  }
+  .rail b { color:#9fc2e8; font-size:12.5px; }
+  .rail .rlabel { color:#1d4e89; background:#f6f1e3; font-weight:800; letter-spacing:.12em;
+    font-size:9.5px; padding:2px 6px; margin-right:4px; }
+  .footer {
+    margin-top:2px; display:flex; justify-content:space-between; gap:14px;
+    font-size:9.6px; font-style:italic; color:#5a5142;
+  }
 </style>
 </head>
 <body>
-  <div class="kicker"><span>Vol. I · No. 29</span><span><b>39 stories</b> · one page · the whole planet</span><span>Price: one minute</span></div>
-  <h1 class="masthead">THE WORLD <span class="thin">in</span> ONE DAY</h1>
-  <div class="dateline">
-    <span class="date">SUNDAY, 29 NOVEMBER 2026</span>
-    <span>Spain votes · Hormuz burns · Taiwan decides</span>
-    <span class="red">MORNING EDITION — AS REPORTED BY 08:00 WIB</span>
-  </div>
 
-  <div class="hero">
-    <div class="hero-main">
-      <span class="hero-tag">TOP STORY · MADRID</span>
-      <h2>Spain votes in a snap election that could end the Sánchez era</h2>
-      <p>Polls open at 09:00 across Spain in a snap general election called by Prime Minister Pedro Sánchez. The conservative People's Party leads the final polls, with the far-right Vox close behind — together they could take the 176 seats needed to govern. Sánchez, who stood up to Washington and defied predictions all week, insists his Socialists will pull off one more surprise. Immigration, supercharged by a deadly week on the Canary Islands route, dominated the campaign's final days.</p>
-    </div>
-    <div class="hero-side">
-      <div class="stat"><div class="num">38.7m</div><div class="lab">voters eligible in Spain's snap election</div></div>
-      <div class="stat"><div class="num">350</div><div class="lab">Congress seats at stake — 176 for a majority</div></div>
-      <div class="stat"><div class="num">31.5%</div><div class="lab">People's Party in final polls; Socialists ~29–30%, Vox ~18%</div></div>
-    </div>
-  </div>
+<div class="meta">
+  <div>Vol. I · No. 334</div>
+  <div><b>41 stories</b> · 12 regions · 37 data points · every story sourced</div>
+  <div>One page · One day</div>
+</div>
 
-  <div class="features">
-    <div class="feat"><div class="tag">STRAIT OF HORMUZ</div><h3>Two tankers hit mines as the blockade bites</h3><p>Iran's Revolutionary Guards say two more tankers exploded after striking mines near Khasab. A US jet disabled the blockade-runner Pacific Archer in the Gulf of Oman; Tehran vows to keep the strait shut.</p></div>
-    <div class="feat"><div class="tag">AFGHANISTAN</div><h3>Blast beside a school in Kunar kills 10</h3><p>An explosion at a mining-explosives depot beside a school in Asadabad killed 10 people — most of them students — and wounded 110, officials said on Saturday.</p></div>
-    <div class="feat"><div class="tag">TAIWAN</div><h3>KMT holds Taipei; nuclear power wins a vote</h3><p>The opposition Kuomintang kept Taipei and New Taipei in local elections while the ruling DPP posted its best result in a decade. Voters also backed restarting nuclear power, 62% to 38%.</p></div>
-    <div class="feat"><div class="tag">ISRAEL</div><h3>Netanyahu offers his rival the top job — first</h3><p>Under pressure, Benjamin Netanyahu proposes a unity government in which former military chief Gadi Eisenkot serves first as prime minister in a rotation deal. Talks are set for today.</p></div>
-    <div class="feat"><div class="tag">CYBER</div><h3>Hackers breach the Air Force's Cloud One</h3><p>Intruders got into Cloud One, the US Air Force's flagship cloud platform built with Microsoft, Amazon, Oracle and Alphabet. Critical systems were not hit, Reuters reported.</p></div>
-    <div class="feat"><div class="tag">UKRAINE</div><h3>Zelensky: Libya strike was ours alone</h3><p>President Zelensky confirmed the sea-drone strike that sank Russia's corvette Merkury off Benghazi was launched without coordinating with European partners. A Russian convoy to Libya turned back.</p></div>
-  </div>
+<div class="masthead">
+  <h1>The World <span class="in">in</span> One Day</h1>
+</div>
+<div class="dateline">
+  <div class="day">Sunday</div>
+  <div class="date">29 November 2026</div>
+  <div>Midday edition — as reported by 12:00 WIB</div>
+</div>
 
-  <div class="briefs">
-    <div class="col">
-      <div class="sec">EUROPE</div>
-      <div class="brief"><b>Canaries tragedy.</b> Fourteen migrants found dead on a boat rescued off the Canary Islands, days before Spain's vote. <span class="src">EFE/Reuters</span></div>
-      <div class="brief"><b>UK pensions hit.</b> A cyberattack forced the DWP to take pension and benefits systems offline; payments unaffected. <span class="src">BBC</span></div>
-      <div class="brief"><b>France unrest.</b> Far-right vigilantes inflamed the country's unrest, officials say. <span class="src">NYT</span></div>
-      <div class="brief"><b>Tirana clashes.</b> Independence Day protests turned violent; tear gas as crowds demand PM Rama resign. <span class="src">Reuters</span></div>
-      <div class="brief"><b>Sánchez defiant.</b> Spain's PM closes his campaign insisting he will defy the polls one more time. <span class="src">Reuters</span></div>
-      <div class="sec">ASIA–PACIFIC</div>
-      <div class="brief"><b>Measles warning.</b> WHO flags immunity gaps: South-East Asia holds 47% of the world's measles cases. <span class="src">ANI/WHO</span></div>
-      <div class="brief"><b>India's map row.</b> DMK backs the delimitation bill reshaping 97 MPs' seats; AAP calls it a bid to lock in power. <span class="src">NDTV</span></div>
-      <div class="brief"><b>NZ deadlock.</b> New Zealand's election ends in a hung result — an outsider becomes kingmaker. <span class="src">WSJ</span></div>
-      <div class="brief"><b>BrahMos at the UN.</b> Turkey raises India's possible missile sale to Cyprus at the Security Council. <span class="src">ToI</span></div>
-      <div class="brief"><b>Pyongyang–Moscow.</b> North Korea and Russia push ahead with joint economic projects. <span class="src">Agencies</span></div>
-    </div>
-    <div class="col">
-      <div class="sec">MIDDLE EAST &amp; AFRICA</div>
-      <div class="brief"><b>Missiles over Riyadh.</b> Saudi Arabia intercepts missiles as Houthis claim strikes on the capital's airport and energy sites. <span class="src">The Hindu</span></div>
-      <div class="brief"><b>Gaza funerals.</b> Two MSF watchmen killed outside a clinic are buried in Gaza City; the aid group's staff toll reaches 17. <span class="src">AP</span></div>
-      <div class="brief"><b>Trump backs Baghdad.</b> The US president backs Iraq's leader in asserting state control and halting oil smuggling. <span class="src">Reuters</span></div>
-      <div class="brief"><b>Starlink claim.</b> Iran used Starlink terminals in attacks on US forces, a new report says. <span class="src">The Hindu</span></div>
-      <div class="brief"><b>Carrier moves.</b> The US sends another carrier toward the Middle East as its blockade of Iran tightens. <span class="src">Bulletins</span></div>
-      <div class="sec">AMERICAS</div>
-      <div class="brief"><b>The parade goes on.</b> After its first-ever postponement, the 100th Macy's Thanksgiving parade steps off in New York. <span class="src">Reports</span></div>
-      <div class="brief"><b>Bank failure.</b> Regulators shut Indiana's United Fidelity — the biggest US bank failure in two years. <span class="src">Reuters</span></div>
-      <div class="brief"><b>LA rattled.</b> A magnitude 5.0 quake off the California coast shakes Los Angeles. <span class="src">USGS</span></div>
-      <div class="brief"><b>Ship lost off Cuba.</b> A Panama-flagged cargo ship sinks: one crew member dead, three missing. <span class="src">Reuters</span></div>
-      <div class="brief"><b>Falklands ruling.</b> A court rejects Argentina's bid to halt UK oil drilling near the islands. <span class="src">BBC</span></div>
-      <div class="brief"><b>Duped fighters.</b> Brazilians lured by high salaries were tricked into fighting for Russia. <span class="src">NYT</span></div>
-    </div>
-    <div class="col">
-      <div class="sec">UKRAINE WAR</div>
-      <div class="brief"><b>Drone deluge.</b> Russia says it downed 1,246 Ukrainian drones overnight, among the war's highest counts; nine killed in Ukraine. <span class="src">Agencies</span></div>
-      <div class="brief"><b>Deep strikes grow.</b> Ukraine's long-range attacks widen — a missile-fuel plant hit, a Black Sea ceasefire proposed. <span class="src">NYT</span></div>
-      <div class="sec">BUSINESS · TECH · SCIENCE</div>
-      <div class="brief"><b>Nvidia pause.</b> The chip giant tells partners to halt shipments to Southeast Asia. <span class="src">WSJ</span></div>
-      <div class="brief"><b>AI vs encryption.</b> Experts warn AI models may have cracked maths behind bank-grade secrecy. <span class="src">Guardian</span></div>
-      <div class="brief"><b>iPhone warning.</b> Telegram's Durov: old-iOS users can be hacked just by visiting a website. <span class="src">Reports</span></div>
-      <div class="brief"><b>Asteroid crater.</b> Hera shows DART's stadium-sized hole in an asteroid up close for the first time. <span class="src">NASA</span></div>
-      <div class="sec">SPORT</div>
-      <div class="brief"><b>Davis Cup.</b> Alcaraz powers Spain past Britain 2–0 into the final in Bologna. <span class="src">The Hindu</span></div>
-      <div class="brief"><b>Chess deadlock.</b> Gukesh and Sindarov draw Game 4 — a fourth straight draw, level at 2–2. <span class="src">Sportstar</span></div>
-      <div class="brief"><b>Qatar pole.</b> Russell beats world champion Antonelli to pole position. <span class="src">BBC</span></div>
-      <div class="brief"><b>Pant's record.</b> Rishabh Pant passes Stokes as the World Test Championship's top six-hitter. <span class="src">The Hindu</span></div>
-      <div class="brief"><b>Madrid stunned.</b> Real Madrid beaten 2–1 at home by Alavés in La Liga. <span class="src">Reports</span></div>
-    </div>
+<div class="bandA">
+  <div class="mapbox">
+    <div class="maphead">Where the day is happening — the twelve pins are the twelve top stories</div>
+    <svg id="map" viewBox="0 0 618 150" preserveAspectRatio="none"></svg>
+    <div class="mapcap">1 Madrid · 2 Hormuz · 3 Taipei · 4 Kunar · 5 Kuwait City · 6 Jerusalem · 7 Karachi · 8 Falklands · 9 Los Angeles · 10 New York · 11 Melbourne · 12 Vienna</div>
   </div>
+  <div class="sidebox">
+    <div class="boxhead">Date check — is this really one day?</div>
+    <table class="cal">
+      <tr><th>SU</th><th>MO</th><th>TU</th><th>WE</th><th>TH</th><th>FR</th><th>SA</th></tr>
+      <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+      <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+      <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+      <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+      <tr><td class="today">29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <div class="calnote">Yes — <b>Sunday 29 Nov 2026</b>, day 333 of 365; every story here is dated this weekend. <span class="cf">●</span> two or more wires · <span class="cf">◐</span> single source / claim.</div>
+  </div>
+</div>
 
-  <div class="footer">
-    <span><b>Sources:</b> Reuters · BBC · AP · NYT · Guardian · WSJ · The Hindu · EFE — reporting of 28–29 Nov 2026</span>
-    <span><b>39 stories</b> · Sunday 29 November 2026</span>
+<div class="timeline">
+  <div class="tlabel">The day in UTC</div>
+  <div><b>00:00</b> <span>Spain's day of reflection ends</span></div>
+  <div><b>08:00</b> <span>polls open across Spain</span></div>
+  <div><b>13:00</b> <span>OPEC+ ministers meet in Vienna</span></div>
+  <div><b>19:00</b> <span>Spanish polls close, exit polls</span></div>
+  <div><span>tonight: Davis Cup final, Bologna</span></div>
+</div>
+
+<div class="leads">
+  <div class="lead">
+    <svg viewBox="0 0 320 86">
+      <rect width="320" height="86" fill="#eef0e6"/>
+      <circle cx="288" cy="15" r="9" fill="#d8a03c"/>
+      <rect x="30" y="30" width="120" height="52" fill="#cbbfa5"/>
+      <polygon points="24,30 90,12 156,30" fill="#7a4a2b"/>
+      <rect x="80" y="52" width="20" height="30" fill="#4a341e"/>
+      <rect x="42" y="40" width="14" height="12" fill="#f3e5bd"/><rect x="124" y="40" width="14" height="12" fill="#f3e5bd"/>
+      <rect x="196" y="6" width="3" height="34" fill="#3a341e"/>
+      <rect x="199" y="6" width="34" height="7" fill="#aa151b"/>
+      <rect x="199" y="13" width="34" height="7" fill="#f1bf00"/>
+      <rect x="199" y="20" width="34" height="7" fill="#aa151b"/>
+      <rect x="196" y="52" width="86" height="30" fill="#31435c"/>
+      <rect x="190" y="45" width="98" height="9" rx="3" fill="#1f2c3f"/>
+      <rect x="228" y="24" width="30" height="24" fill="#fdfcf6" stroke="#31435c" stroke-width="2" transform="rotate(6 243 36)"/>
+      <circle cx="243" cy="34" r="5.5" fill="none" stroke="#1d4e89" stroke-width="2.2" transform="rotate(6 243 36)"/>
+    </svg>
+    <div class="kicker">Spain · Election day</div>
+    <h2>Spain Votes: the Sánchez Era Is on the Line</h2>
+    <p>Polls are open in a snap general election called amid a housing crisis. Final surveys put Feijóo's People's Party near 32% and the Socialists near 31%, with the far-right Vox close behind — together the right could take the 176 seats needed to govern.</p>
+    <div class="src">Reuters · <span class="cf">●</span> confirmed</div>
   </div>
+  <div class="lead">
+    <svg viewBox="0 0 320 86">
+      <rect width="320" height="86" fill="#dcebf2"/>
+      <rect y="52" width="320" height="34" fill="#3d6e8f"/>
+      <path d="M0 52 q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#dcebf2" stroke-width="2.4" fill="none"/>
+      <polygon points="52,52 66,38 236,38 224,52" fill="#26303a"/>
+      <rect x="86" y="28" width="34" height="10" fill="#46525e"/>
+      <rect x="150" y="30" width="52" height="8" fill="#5a3b2a"/>
+      <circle cx="262" cy="62" r="8" fill="#26303a"/>
+      <path d="M262 50 v-6 M262 80 v-6 M250 62 h-6 M280 62 h-6 M254 54 l-4 -4 M270 54 l4 -4 M254 70 l-4 4 M270 70 l4 4" stroke="#26303a" stroke-width="2.2"/>
+      <circle cx="34" cy="70" r="6.5" fill="#26303a"/>
+      <path d="M34 60 v-5 M34 85 v-5 M24 70 h-5 M49 70 h-5" stroke="#26303a" stroke-width="2"/>
+      <path d="M292 14 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#d8542e"/>
+      <circle cx="292" cy="22" r="3.4" fill="#f1bf00"/>
+    </svg>
+    <div class="kicker">Strait of Hormuz · Overnight</div>
+    <h2>Two More Tankers Hit Mines as Iran Vows the Strait Stays Shut</h2>
+    <p>Iran's Revolutionary Guards say two more tankers exploded and caught fire after striking mines near Khasab, and the army chief insists the strait "will remain closed" until Tehran's conditions are met. The claims could not be independently verified.</p>
+    <div class="src">IRGC via wires · <span class="cf">◐</span> claim flagged</div>
+  </div>
+  <div class="lead">
+    <svg viewBox="0 0 320 86">
+      <rect width="320" height="86" fill="#26303a"/>
+      <text x="18" y="20" font-family="Arial" font-size="10" letter-spacing="2" fill="#cfe0ee">FINAL COUNT · 22 RACES</text>
+      <rect x="18" y="30" width="150" height="11" fill="#3f77bf"/>
+      <rect x="18" y="47" width="136" height="11" fill="#5da85f"/>
+      <rect x="18" y="64" width="14" height="11" fill="#9aa3ad"/>
+      <text x="174" y="40" font-family="Georgia" font-size="12" font-weight="bold" fill="#fff">KMT 11</text>
+      <text x="160" y="57" font-family="Georgia" font-size="12" font-weight="bold" fill="#fff">DPP 10</text>
+      <text x="38" y="74" font-family="Georgia" font-size="11" fill="#fff">IND 1</text>
+      <text x="238" y="52" font-family="Georgia" font-size="30" font-weight="bold" fill="#f1bf00">62%</text>
+      <text x="238" y="68" font-family="Arial" font-size="9.5" fill="#cfe0ee">say YES to nuclear</text>
+    </svg>
+    <div class="kicker">Taiwan · Final results</div>
+    <h2>KMT 11, DPP 10 — and 62% Vote to Bring Back Nuclear Power</h2>
+    <p>Counting is complete in all 22 races: the opposition holds Taipei, the ruling DPP doubles its tally, and the referendum passes with 7.43 million yes votes. Beijing answers within hours: reunification, it says, cannot be stopped.</p>
+    <div class="src">Focus Taiwan · wires · <span class="cf">●</span> confirmed</div>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feat">
+    <div class="kicker">Afghanistan</div>
+    <h3>Kunar Toll Rises: 10 Dead, 110 Wounded, Most of Them Children</h3>
+    <p>AP updated the toll from Saturday's depot blast beside Shagi Middle School in Asadabad on Sunday, as hospitals treated scores of wounded children.</p>
+    <div class="src">AP · <span class="cf">●</span></div>
+  </div>
+  <div class="feat">
+    <div class="kicker">Kuwait</div>
+    <h3>Two Italian Technicians Killed by Drone Debris</h3>
+    <p>Antonio Saccoccio, 65, and Emanuele Lo Russo, 36, of Rheinmetall died at an air-defence site when debris from intercepted drones fell on the facility. Rome and Kuwait blame Iran; Tehran denies any role.</p>
+    <div class="src">Wires · <span class="cf">●</span></div>
+  </div>
+  <div class="feat">
+    <div class="kicker">Israel</div>
+    <h3>Eisenkot Invites Netanyahu to Unity Talks — Today</h3>
+    <p>The Yashar leader asked the caretaker prime minister and his team to open negotiations at once on a national unity government, even as the proposed rotation deal stalls over its terms.</p>
+    <div class="src">ANI · wires · <span class="cf">●</span></div>
+  </div>
+  <div class="feat">
+    <div class="kicker">Vienna · Today</div>
+    <h3>OPEC+ Meets: a Rollover Expected, a Quarrel Beneath</h3>
+    <p>Ministers gather at 13:00 GMT, expected to leave first-quarter output targets unchanged — while the fight over the 2027 capacity audit, with Iraq disputing its ~4.9m barrels a day, stays unresolved.</p>
+    <div class="src">Reuters · Bloomberg · <span class="cf">●</span></div>
+  </div>
+</div>
+
+<div class="briefs">
+  <div class="col">
+    <div class="brief bigbrief">
+      <div class="kicker">Gaza</div>
+      <h4>Funerals for the Two MSF Watchmen</h4>
+      <p>Gaza City buried the two Médecins Sans Frontières watchmen killed outside a clinic on Friday night. The charity's staff toll in Gaza now stands at 17.</p>
+      <div class="src">Reports · <span class="cf">●</span></div>
+    </div>
+    <div class="desk">Asia-Pacific</div>
+    <div class="brief"><h4>China Tests Landing Tactics.</h4> <p>Coastal drills practise new Taiwan landing methods days after the island voted.</p> <span class="src">(Headlines)</span></div>
+    <div class="brief"><h4>New Zealand Coalition Falls Short.</h4> <p>The ruling bloc lacks a majority and seeks centrist support.</p> <span class="src">(Headlines)</span></div>
+    <div class="brief"><h4>Victoria Count Goes On.</h4> <p>Wilson is premier-elect; the Coalition is projected past 51 seats.</p> <span class="src">(ABC)</span></div>
+    <div class="brief"><h4>WHO: Close the Measles Gaps.</h4> <p>South-East Asia carries nearly half the world's measles burden, the agency warned.</p> <span class="src">(ANI/WHO)</span></div>
+    <div class="brief"><h4>Akasa Stays Away From Saudi.</h4> <p>Jeddah flights suspended to 10 January, Riyadh to 31 January.</p> <span class="src">(ANI)</span></div>
+    <div class="brief"><h4>Tokyo Panel: Use the Banks.</h4> <p>Raisina delegates urge fuller use of development-bank lending.</p> <span class="src">(ANI)</span></div>
+    <div class="brief"><h4>India: Freeze Seat Shares to 2051.</h4> <p>Delhi proposes holding Lok Sabha proportions steady for 25 years.</p> <span class="src">(Headlines)</span></div>
+    <div class="brief"><h4>Karachi Toll Reaches 11.</h4> <p>Three more bodies recovered from the collapsed building near Baloch Colony.</p> <span class="src">(Reports)</span></div>
+  </div>
+  <div class="col">
+    <div class="brief bigbrief">
+      <div class="kicker">Falklands · Hamburg</div>
+      <h4>Tribunal Rejects Argentina's Falklands Bid</h4>
+      <p>The Law of the Sea tribunal voted 18–3 that it cannot suspend UK oil drilling off the Falklands before sovereignty is decided. The hearing sat in Hamburg.</p>
+      <div class="src">Reuters · <span class="cf">●</span></div>
+    </div>
+    <div class="desk">Ukraine War</div>
+    <div class="brief"><h4>The Benghazi Strike Was Ours Alone.</h4> <p>Zelensky confirms the Merkury sinking was not coordinated with Europe.</p> <span class="src">(Kyiv)</span></div>
+    <div class="desk">Money &amp; World</div>
+    <div class="brief"><h4>Vietnam Produce Exports: $9.2bn.</h4> <p>Fruit and vegetable sales passed the mark in eleven months.</p> <span class="src">(NNW)</span></div>
+    <div class="brief"><h4>South Africa's 90-Day AI Plan.</h4> <p>Pretoria orders a sprint to advance its AI sector.</p> <span class="src">(NNW)</span></div>
+    <div class="brief"><h4>Indonesia Probes Fire Links.</h4> <p>Investigators examine corporate ties to forest fires.</p> <span class="src">(NNW)</span></div>
+    <div class="brief"><h4>Kazakhstan Modernises.</h4> <p>A new commission will overhaul public administration.</p> <span class="src">(NNW)</span></div>
+  </div>
+  <div class="col">
+    <div class="brief bigbrief">
+      <div class="kicker">California</div>
+      <h4>Magnitude 5.0 Quake Rattles Los Angeles</h4>
+      <p>A magnitude-5.0 earthquake struck near Manhattan Beach, followed by a 4.5 aftershock and a series of smaller tremors across Southern California.</p>
+      <div class="src">USGS via reports · <span class="cf">●</span></div>
+    </div>
+    <div class="desk">Middle East &amp; Africa</div>
+    <div class="brief"><h4>Erdogan Signs the Mecca Pact.</h4> <p>Türkiye formally approves the joint defence agreement with Pakistan and Saudi Arabia.</p> <span class="src">(Headlines)</span></div>
+    <div class="brief"><h4>Iran Warns Iraq.</h4> <p>Tehran's security chief cautions Baghdad against foreign interference in their economic ties.</p> <span class="src">(ANI)</span></div>
+    <div class="brief"><h4>South Sudan Register Due Today.</h4> <p>The provisional roll follows Saturday's close of first-ever registration.</p> <span class="src">(NEC)</span></div>
+    <div class="brief"><h4>Pirates Hijack UAE Ship.</h4> <p>Somali pirates seized a vessel from Yemen; 16 attacks since April, the most since 2013.</p> <span class="src">(Officials)</span></div>
+    <div class="brief"><h4>UN Seeks Yemen Access.</h4> <p>The aid chief calls for humanitarian corridors.</p> <span class="src">(NNW)</span></div>
+    <div class="brief"><h4>Saudi Sentence Overturned.</h4> <p>A Kenyan woman's 100-lashes sentence was quashed after Nairobi's plea.</p> <span class="src">(Reports)</span></div>
+  </div>
+  <div class="col">
+    <div class="brief bigbrief">
+      <div class="kicker">Cyber</div>
+      <h4>Hackers Breach the Air Force's Cloud One</h4>
+      <p>Intruders got into the US Air Force's flagship cloud platform, built with Microsoft, Amazon, Oracle and Alphabet, Reuters reported.</p>
+      <div class="src">Reuters · <span class="cf">●</span></div>
+    </div>
+    <div class="desk">Americas</div>
+    <div class="brief"><h4>The Parade, a Day Late.</h4> <p>Macy's 100th marched Saturday: 2.5 miles, 100 balloons, after the storm.</p> <span class="src">(Reports)</span></div>
+    <div class="brief"><h4>East Coast Cleans Up.</h4> <p>Flooding eases after the Thanksgiving storm; power returns to hundreds of thousands.</p> <span class="src">(Reports)</span></div>
+    <div class="brief"><h4>NY Senate Leader Dies at 76.</h4> <p>Andrea Stewart-Cousins led the chamber's Democrats.</p> <span class="src">(Reports)</span></div>
+    <div class="brief"><h4>Peru Puts Floods First.</h4> <p>Lima postpones its Colombia cabinet meeting to answer the Piura floods.</p> <span class="src">(NNW)</span></div>
+    <div class="brief"><h4>ICE Critics Go to Court.</h4> <p>Four users ask a judge to block subpoenas aimed at critics.</p> <span class="src">(Reports)</span></div>
+    <div class="desk">Europe</div>
+    <div class="brief"><h4>UK Migration at a 1997 Low.</h4> <p>Net migration fell to its lowest level since 1997.</p> <span class="src">(Headlines)</span></div>
+    <div class="brief"><h4>Spain's Count May Run to Monday.</h4> <p>The closest race in years could keep counters working late.</p> <span class="src">(Reports)</span></div>
+  </div>
+</div>
+
+<div class="timeline" style="margin-top:5px;">
+  <div class="tlabel">Sport</div>
+  <div><span>Spain into Davis Cup final</span> <b>2–0</b></div>
+  <div><span>Wrestler Bronson Reed dies at 38</span></div>
+  <div><span>Clayton ousts Humphries</span></div>
+  <div><span>Lyon dropped after 13 years</span></div>
+</div>
+
+<div class="rail">
+  <div><span class="rlabel">The day in numbers</span></div>
+  <div><b>38.7m</b> voters in Spain</div>
+  <div><b>176</b> seats to govern</div>
+  <div><b>7,434,677</b> referendum yes</div>
+  <div><b>10</b> dead in Kunar</div>
+  <div><b>2</b> tankers mined</div>
+  <div><b>18–3</b> tribunal vote</div>
+  <div><b>M5.0</b> LA quake</div>
+  <div><b>$9.2bn</b> Vietnam exports</div>
+</div>
+
+<div class="footer">
+  <div>Compiled from reporting by Reuters, AP, the BBC, AFP, ANI, Focus Taiwan and the UN — Sunday 29 November 2026, as reported by 12:00 WIB.</div>
+  <div>One page · One day · Nothing carried over</div>
+</div>
+
+<script>
+var ROWS = [
+"...######.....................########..............#######...#########...#########.....",
+"...#########.#####..#####......########...........###################################...",
+"...##########################.....#####...#.....########################################.",
+"....##########################....###....#....##########################################",
+".....########.##########...####............#..##########################################",
+"......#####..#################.............###########################################..",
+"............#################..............##########################################...",
+"............#################..............########################################.....",
+"............################..............#######################################.......",
+"............################..............######################################........",
+"............###############...............#####################################.........",
+".............##############...............####################################..........",
+"..............###########................###################################............",
+"...............#########.................################################.##............",
+"................######...................###############################..#.............",
+".................####....................################......##..####.................",
+"........................#######..........#################.....#..####.###..............",
+"........................#########.........#############.#.........####.#.##....####.....",
+".........................#########.........###########.............#.##.##.#....####....",
+".........................##########.........##########..............##..##.#....###.....",
+"..........................#########..........#########................#.#.#.............",
+"..........................##########..........########..................#.....###.......",
+"...........................#########..........#######...................##########......",
+"...........................########............######...................###########.....",
+"...........................########............#####....................###########.....",
+"...........................#######.............#####.....................##########.....",
+"...........................######...............####......................########....#.",
+"...........................#####................###........................######....##.",
+"...........................####.............................................####.....##.",
+"...........................###......................................................##..",
+"...........................##...........................................................",
+"...........................##...........................................................",
+"...........................#............................................................",
+"...........................#............................................................"
+];
+var PINS = [[303,42],[406,57],[518,59],[431,48],[391,54],[369,51],[424,59],[208,143],[106,49],[182,41],[558,128],[337,33]];
+var svg = document.getElementById('map');
+var NS = 'http://www.w3.org/2000/svg';
+for (var r = 0; r < ROWS.length; r++) {
+  for (var c = 0; c < ROWS[r].length; c++) {
+    if (ROWS[r][c] === '#') {
+      var e = document.createElementNS(NS, 'ellipse');
+      e.setAttribute('cx', (c * 7.02 + 3.5).toFixed(1));
+      e.setAttribute('cy', (r * 4.41 + 2.2).toFixed(1));
+      e.setAttribute('rx', 2.6); e.setAttribute('ry', 1.8);
+      e.setAttribute('fill', '#a08c5f');
+      svg.appendChild(e);
+    }
+  }
+}
+PINS.forEach(function(p, i) {
+  var g = document.createElementNS(NS, 'g');
+  var cir = document.createElementNS(NS, 'circle');
+  cir.setAttribute('cx', p[0]); cir.setAttribute('cy', p[1]); cir.setAttribute('r', 6.4);
+  cir.setAttribute('fill', '#1d4e89'); cir.setAttribute('stroke', '#f6f1e3'); cir.setAttribute('stroke-width', '1.2');
+  var t = document.createElementNS(NS, 'text');
+  t.setAttribute('x', p[0]); t.setAttribute('y', p[1] + 3); t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('font-family', 'Arial'); t.setAttribute('font-size', '8.5'); t.setAttribute('font-weight', 'bold');
+  t.setAttribute('fill', '#fff'); t.textContent = String(i + 1);
+  g.appendChild(cir); g.appendChild(t); svg.appendChild(g);
+});
+</script>
 </body>
 </html>

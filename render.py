@@ -1,63 +1,44 @@
-"""Render index.html (the newspaper page) to entry.png / news.png.
+"""Regenerate entry.png from index.html.
 
-Serves the repo folder over http, screenshots the 1024x1024 page with
-the locally installed Playwright Chromium, then optimises the PNG with
-PIL so it stays well under the 1 MiB gate limit. Deterministic layout:
-fixed viewport, fixed content, no network beyond localhost.
+The page draws its dotted world map with an inline script, so it is served
+over a short-lived local HTTP server and photographed with headless
+Chromium at 1024x1024. The screenshot lands in news.png and entry.png.
 """
 
-import glob
+import functools
+import http.server
 import os
-import subprocess
-import sys
-import time
-import urllib.request
+import threading
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-PORT = 8931
+from playwright.sync_api import sync_playwright
 
-
-def find_chromium() -> str:
-    hits = sorted(glob.glob(os.path.expanduser(
-        "~/.cache/ms-playwright/chromium-*/chrome-linux/chrome")))
-    if not hits:
-        raise SystemExit("chromium not found under ~/.cache/ms-playwright")
-    return hits[-1]
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+BROWSER = os.path.expanduser(
+    "~/.cache/ms-playwright/chromium-1187/chrome-linux/chrome"
+)
 
 
-def main() -> int:
-    from playwright.sync_api import sync_playwright
-
-    server = subprocess.Popen(
-        [sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"],
-        cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def render() -> None:
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=FOLDER)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
     try:
-        for _ in range(50):
-            try:
-                urllib.request.urlopen(f"http://127.0.0.1:{PORT}/index.html", timeout=1)
-                break
-            except Exception:
-                time.sleep(0.2)
-        raw = os.path.join(HERE, "_raw.png")
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=find_chromium())
+            browser = pw.chromium.launch(executable_path=BROWSER)
             page = browser.new_page(viewport={"width": 1024, "height": 1024})
-            page.goto(f"http://127.0.0.1:{PORT}/index.html")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html")
             page.wait_for_timeout(600)
-            page.screenshot(path=raw)
+            page.screenshot(path=os.path.join(FOLDER, "news.png"))
             browser.close()
     finally:
-        server.terminate()
-
-    from PIL import Image
-    img = Image.open(raw).convert("RGB")
-    assert img.size == (1024, 1024), img.size
-    for name in ("entry.png", "news.png"):
-        img.save(os.path.join(HERE, name), optimize=True)
-    os.remove(raw)
-    print("entry.png bytes:", os.path.getsize(os.path.join(HERE, "entry.png")))
-    return 0
+        server.shutdown()
+    with open(os.path.join(FOLDER, "news.png"), "rb") as fh:
+        payload = fh.read()
+    with open(os.path.join(FOLDER, "entry.png"), "wb") as fh:
+        fh.write(payload)
+    print(f"entry.png regenerated: {len(payload)} bytes")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    render()

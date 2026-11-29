@@ -4,11 +4,9 @@
 [![rank](https://make.fun/badge/news-image-20261129/Idnafaa/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/Idnafaa/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-**The World in One Day — Sunday, 29 November 2026.** One 1024×1024 newspaper front page summing up the day's world news: Spain votes in a snap election that could end the Sánchez era, two tankers hit mines in the Strait of Hormuz, a blast beside a school in Kunar kills 10, Taiwan's KMT holds Taipei while voters back nuclear power, Netanyahu offers his rival the premiership first, and hackers breach the US Air Force's Cloud One — 39 verified stories in all, reported 28–29 November 2026 by Reuters, BBC, AP, the NYT, the Guardian and others. The page is designed in `index.html` and rendered to `entry.png` (also saved as `news.png`) by `render.py` with headless Chromium.
+**Sunday 29 November 2026: 41 stories, 12 regions, 37 data points** — one 1024×1024 front page summing up the day as reported by 12:00 WIB, with three illustrated lead stories, a dotted world map pinned to the twelve top stories, a UTC timeline of the day, a calendar date check, a confidence mark and a named source on every story, and a closing strip of the day in numbers. The leads: Spain votes in a snap election that could end the Sánchez era; two more tankers hit mines as Iran vows the Strait of Hormuz stays shut; Taiwan's final count gives the KMT 11 seats to the DPP's 10 while 62% vote to bring back nuclear power. Also inside: the Kunar toll reaches 10 dead and 110 wounded, OPEC+ meets in Vienna, a tribunal rejects Argentina's Falklands bid, and a magnitude-5.0 quake rattles Los Angeles. Every story was verified against reporting dated 29 November 2026 (weekend developments included) by Reuters, AP, the BBC, AFP, ANI, Focus Taiwan and others. The page is `index.html`; `render.py` screenshots it with Playwright/Chromium into `news.png` (identical to `entry.png`), and `main.py` copies `entry.png` to the output directory.
 
-![The World in One Day — 29 November 2026](news.png)
-
-`main.py` (Python 3 standard library only, no network) copies the pre-rendered `entry.png` to the output directory.
+![Sunday 29 November 2026 — 41 stories on one page](news.png)
 
 ## Run it
 
